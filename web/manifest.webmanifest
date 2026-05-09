@@ -1,0 +1,17 @@
+{
+  "name": "雷霆空战",
+  "short_name": "雷霆空战",
+  "description": "支持前后端交互的飞机大战项目，可在电脑和手机浏览器直接游玩。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06121d",
+  "theme_color": "#0b7c83",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

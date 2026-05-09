@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b6d75">
+    <title>雷霆空战</title>
+    <link rel="icon" href="/icon.svg?v=4" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css?v=4">
+</head>
+<body>
+<div class="page">
+    <header class="topbar">
+        <div>
+            <p class="mini-title">前后端联机飞机大战</p>
+            <h1>雷霆空战</h1>
+            <p class="topbar-desc">电脑端可用键盘，手机端可直接拖动战机。成绩会同步到后端排行榜。</p>
+        </div>
+        <div class="topbar-tags">
+            <span class="tag">边缘后端已接入</span>
+            <span class="tag">手机电脑都能玩</span>
+            <span class="tag" id="networkStatus">正在连接服务器</span>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section class="stage-panel">
+            <div class="stage-head">
+                <div>
+                    <p class="section-title">游戏战场</p>
+                    <h2>进入战斗</h2>
+                </div>
+                <div class="hint-chip" id="statusText">正在准备游戏资源...</div>
+            </div>
+
+            <div class="canvas-wrap">
+                <canvas id="battlefield" aria-label="飞机大战主战场"></canvas>
+                <div class="canvas-overlay">
+                    <span>手机端：按住并拖动战机移动</span>
+                    <span>电脑端：WASD / 方向键移动，空格释放技能</span>
+                </div>
+                <button class="skill-button" id="specialButton" type="button" aria-label="释放全屏清弹技能">技能</button>
+            </div>
+        </section>
+
+        <aside class="sidebar">
+            <section class="card">
+                <p class="section-title">开始游戏</p>
+                <h2>驾驶员设置</h2>
+
+                <label class="field-label" for="playerName">你的名字</label>
+                <input id="playerName" class="text-input" type="text" maxlength="20" placeholder="输入你的昵称">
+
+                <p class="field-label">机库选择</p>
+                <div id="planeOptions" class="plane-picker" aria-label="选择飞机样式"></div>
+                <p class="field-note">3 套战机性能一致，只改变机身外观、尾焰和弹道光效。</p>
+
+                <div class="button-row">
+                    <button id="startButton" class="primary-button" type="button">开始游戏</button>
+                    <button id="pauseButton" class="secondary-button" type="button">暂停</button>
+                </div>
+
+                <div class="button-row single">
+                    <button id="refreshButton" class="secondary-button" type="button">刷新排行榜</button>
+                </div>
+            </section>
+
+            <section class="card">
+                <p class="section-title">战斗状态</p>
+                <h2>实时数据</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span>得分</span>
+                        <strong id="scoreValue">0</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span>击毁</span>
+                        <strong id="killsValue">0</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span>连击</span>
+                        <strong id="comboValue">x1</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span>等级</span>
+                        <strong id="levelValue">1</strong>
+                    </div>
+                </div>
+
+                <div class="meter-block">
+                    <div class="meter-label">
+                        <span>生命值</span>
+                        <strong id="hpText">100%</strong>
+                    </div>
+                    <div class="meter"><div class="meter-fill hp" id="hpFill"></div></div>
+                </div>
+
+                <div class="meter-block">
+                    <div class="meter-label">
+                        <span>技能能量</span>
+                        <strong id="energyText">0%</strong>
+                    </div>
+                    <div class="meter"><div class="meter-fill energy" id="energyFill"></div></div>
+                </div>
+
+                <div class="survival-box">
+                    <span>存活时间</span>
+                    <strong id="survivalValue">0.0s</strong>
+                </div>
+            </section>
+
+            <section class="card">
+                <p class="section-title">操作说明</p>
+                <h2>怎么玩</h2>
+
+                <div class="tips-grid">
+                    <div>
+                        <h3>电脑端</h3>
+                        <ul id="desktopControls" class="list"></ul>
+                    </div>
+                    <div>
+                        <h3>手机端</h3>
+                        <ul id="mobileControls" class="list"></ul>
+                    </div>
+                </div>
+
+                <h3>战斗提示</h3>
+                <ul id="tipsList" class="list"></ul>
+            </section>
+
+            <section class="card">
+                <p class="section-title">排行榜</p>
+                <h2>在线战绩</h2>
+                <ol id="leaderboardList" class="leaderboard-list"></ol>
+            </section>
+
+            <section class="card">
+                <p class="section-title">战报</p>
+                <h2>本局结果</h2>
+                <div id="resultSummary" class="result-box">开始一局游戏后，成绩会自动提交到后端排行榜。</div>
+            </section>
+        </aside>
+    </main>
+</div>
+
+<script src="/app.js?v=4"></script>
+</body>
+</html>

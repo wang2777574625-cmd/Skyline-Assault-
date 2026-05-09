@@ -1,0 +1,17 @@
+{
+  "name": "plane-battle-platforms",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:edgeone": "node scripts/build-edgeone.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "cf:d1:create": "wrangler d1 create plane-battle-db",
+    "cf:d1:migrate:remote": "wrangler d1 execute plane-battle-db --remote --file ./cloudflare/schema.sql",
+    "cf:d1:migrate:local": "wrangler d1 execute plane-battle-db --local --file ./cloudflare/schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.33.1"
+  }
+}

@@ -1,0 +1,15 @@
+build/
+dist/
+data/
+node_modules/
+.wrangler/
+.env
+.env.edgeone
+.dev.vars
+edgeone-dist/
+
+# Tencent Cloud EdgeOne
+.env
+.edgeone/*
+.tef_dist/*
+  

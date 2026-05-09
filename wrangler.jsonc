@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "plane-battle-game",
+  "main": "./cloudflare/worker.js",
+  "compatibility_date": "2026-04-25",
+  "assets": {
+    "directory": "./web",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "plane-battle-db",
+      "database_id": "deaf40a8-ec6a-4054-bef0-a8c8d5eb7c6c"
+    }
+  ]
+}
